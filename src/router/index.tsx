@@ -1,6 +1,7 @@
 import { lazy as reactLazy, Suspense, type ComponentType } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import { Layout } from '../components/Layout';
+import { preloadCaseCover } from '../utils/preloadNextCases';
 
 type LazyModule<T extends ComponentType> = { default: T };
 
@@ -29,6 +30,10 @@ const lazy = <T extends ComponentType>(factory: () => Promise<LazyModule<T>>) =>
   });
 
 const HomePage = lazy(() => import('../pages/HomePage').then((m) => ({ default: m.HomePage })));
+const AdsConfCasePage = lazy(() => {
+  preloadCaseCover('/cases/ads-conf');
+  return import('../pages/AdsConfCasePage').then((m) => ({ default: m.AdsConfCasePage }));
+});
 const PolicyPage = lazy(() =>
   import('../pages/PolicyPage').then((m) => ({ default: m.PolicyPage })),
 );
@@ -123,6 +128,14 @@ export const router = createBrowserRouter(
         element: (
           <Suspense fallback={null}>
             <PolicyPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'cases/ads-conf',
+        element: (
+          <Suspense fallback={null}>
+            <AdsConfCasePage />
           </Suspense>
         ),
       },

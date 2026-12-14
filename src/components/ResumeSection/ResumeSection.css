@@ -67,10 +67,6 @@
   transition: opacity 0.2s ease;
 }
 
-.resume-section__collapse--open {
-  max-height: 3000px;
-}
-
 .resume-section__collapse--open::after {
   opacity: 0;
 }
@@ -99,6 +95,9 @@
   display: block;
   width: 57px;
   height: 57px;
+}
+
+.resume-section__timeline-dot {
   border-radius: 50%;
 }
 
@@ -146,7 +145,7 @@
   padding: 0;
 }
 
-.resume-section__jobs--bank {
+.resume-section__jobs--multiple {
   display: grid;
   gap: 0;
   margin-top: 20px;
@@ -157,7 +156,7 @@
   padding: 10px 32px 20px 35px;
 }
 
-.resume-section__jobs--bank .resume-section__job {
+.resume-section__jobs--multiple .resume-section__job {
   padding-top: 20px;
   border-left: 1px solid #d8d6f0;
   border-radius: 40px 0 0 40px;
@@ -213,6 +212,17 @@
   display: grid;
   gap: 40px;
   margin-top: 68px;
+}
+
+@media (width > 900px) {
+  .resume-section__experience-item:first-child .resume-section__company,
+  .resume-section__certificates > h3 {
+    min-height: 52px;
+  }
+
+  .resume-section__certificate-list {
+    margin-top: 30px;
+  }
 }
 
 .resume-section__certificate {
@@ -341,7 +351,6 @@
   .resume-section__grid { grid-template-columns: minmax(0, 696px); justify-content: center; }
   .resume-section__certificates { width: min(696px, 100%); }
   .resume-section__certificate-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .resume-section__collapse--open { max-height: 5200px; }
 }
 
 @media (max-width: 560px) {
@@ -355,12 +364,11 @@
   .resume-section__timeline-line { top: 40px; }
   .resume-section__company, .resume-section__job { padding-left: 20px; }
   .resume-section__job { padding-right: 0; }
-  .resume-section__jobs--bank .resume-section__job { padding-left: 20px; }
+  .resume-section__jobs--multiple .resume-section__job { padding-left: 20px; }
   .resume-section__company h3, .resume-section__certificates > h3, .resume-section__job h4, .resume-section__certificate h4 { font-size: 16px; }
   .resume-section__company p, .resume-section__job-period, .resume-section__certificate p, .resume-section__intro, .resume-section__points li { font-size: 14px; }
   .resume-section__certificate-list { grid-template-columns: 1fr; gap: 28px; margin-top: 40px; }
   .resume-section__more { margin-top: 30px; }
-  .resume-section__collapse--open { max-height: 8000px; }
   .resume-section__modal { padding: 20px; }
   .resume-section__modal-content > img { max-width: calc(100vw - 80px); max-height: calc(100vh - 80px); border-radius: 24px; }
   .resume-section__modal-content button { top: -50px; right: 0; left: auto; }

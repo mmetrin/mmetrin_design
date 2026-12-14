@@ -7,7 +7,7 @@ const FOOTER_VARIANT_INTERVAL = 2000;
 const FOOTER_AUTOPLAY_START_DELAY = 1000;
 const FOOTER_VARIANT_LOAD_DISTANCE = 900;
 const CONTACT_EMAIL = 'mmetrindesign@gmail.com';
-const CONTACT_EMAIL_TEXT = 'Привет, Катерина! У нас к тебе предложение';
+const CONTACT_EMAIL_TEXT = 'Привет, Катерина! У нас к тебе предложение';
 const CONTACT_EMAIL_LINK = `mailto:${CONTACT_EMAIL}?body=${encodeURIComponent(CONTACT_EMAIL_TEXT)}`;
 type FooterVariant = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14;
 type FooterImageVariant = Exclude<FooterVariant, 1>;
@@ -448,7 +448,7 @@ export const Footer = ({ fixedVariant, hideCaption = false }: FooterProps) => {
               <a
                 className="site-footer__marquee-hitarea"
                 href={CONTACT_EMAIL_LINK}
-                aria-label="Отправить привет на почту"
+                aria-label="Отправить привет на почту"
                 onMouseMove={handleMarqueeMouseMove}
                 onMouseLeave={handleMarqueeMouseLeave}
               >
@@ -461,7 +461,7 @@ export const Footer = ({ fixedVariant, hideCaption = false }: FooterProps) => {
                       background: FOOTER_VARIANTS[variant].buttonColor,
                     }}
                   >
-                    отправить "привет" на почту
+                    отправить "привет" на почту
                   </span>
                 )}
               </a>
@@ -470,7 +470,7 @@ export const Footer = ({ fixedVariant, hideCaption = false }: FooterProps) => {
 
           {/* ── Подпись case-cover__pill — фиксирована, всегда видна ── */}
           <div className="site-footer__caption" aria-hidden>
-            <span className="site-footer__caption-text">ниже AI‑автопортреты: арт‑дирекшн мой от пикселя до финального промпта</span>
+            <span className="site-footer__caption-text">ниже AI‑автопортреты: арт‑дирекшн мой от пикселя до финального промпта</span>
           </div>
 
           <FooterBottom />

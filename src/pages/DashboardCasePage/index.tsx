@@ -70,10 +70,10 @@ export const DashboardCasePage = () => {
             mobileBackgroundSrc={`${CASE_IMAGE_PATH}/cover.png`}
             stats={[
               {
-                text: 'Информационный дизайн: собрала дашборд так, чтобы задачи, графики и показатели быстро считывались',
+                text: 'Информационный дизайн: собрала дашборд так, чтобы задачи, графики и показатели быстро считывались',
               },
               {
-                text: 'Масштабируемый UI: продумала компоненты, подсказки и light/dark mode для удобной работы с данными',
+                text: 'Масштабируемый UI: продумала компоненты, подсказки и light/dark mode для удобной работы с данными',
               },
             ]}
           />
@@ -97,7 +97,7 @@ export const DashboardCasePage = () => {
               чтобы интерфейс оставался понятным, масштабируемым и аккуратным визуально.
             </p>
             <ExternalPill href="https://www.figma.com/design/8P0fctWE1KRFuI8cE57x2t/Dashboard-%7C-work-by--mmetrin?node-id=0-1&t=DZHKYSNLtcHR3AEy-1">
-              Исходные макеты в Figma
+              Исходные макеты в Figma
             </ExternalPill>
           </CaseText>
         </div>

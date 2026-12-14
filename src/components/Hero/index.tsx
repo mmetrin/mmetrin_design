@@ -48,7 +48,9 @@ export const Hero = () => {
           </h1>
         </div>
         <p className="hero__description">
-          Лидила веб‑привлечение&nbsp;<strong>B2B</strong>&nbsp;Т‑Банка, повышала конверсии&nbsp;и&nbsp;утили дебетовки&nbsp;Black&nbsp;(<strong>B2C</strong>), с&nbsp;нуля создавала нейростартап для&nbsp;Медси и&nbsp;ASHA
+          Сейчас я&nbsp;дизайню в&nbsp;МТС&nbsp;Ads. Ещё лидила веб‑привлечение&nbsp;<strong>B2B</strong>&nbsp;Т‑Банка,
+          повышала конверсии&nbsp;и&nbsp;утили дебетовки&nbsp;Black&nbsp;(<strong>B2C</strong>),
+          с&nbsp;нуля создавала нейростартап для&nbsp;Медси и&nbsp;ASHA
         </p>
       </div>
       {isMobile ? createPortal(btn, document.body) : btn}

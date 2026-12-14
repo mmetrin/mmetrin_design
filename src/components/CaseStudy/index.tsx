@@ -176,7 +176,7 @@ const NoticeIcon = () => (
 export const CaseCover = ({
   title,
   backHref,
-  backLabel = 'ко всем работам',
+  backLabel = 'ко всем работам',
   projectHref,
   projectLabel,
   backgroundSrc,
@@ -189,7 +189,7 @@ export const CaseCover = ({
     typeof window === 'undefined' ? false : window.matchMedia('(max-width: 900px)').matches,
   );
   const [coverLoaded, setCoverLoaded] = useState(false);
-  const loadedCoverImagesRef = useRef(new Set<string>());
+  const coverPanelRef = useRef<HTMLDivElement>(null);
   const portfolioBackHref = backHref ?? `/?portfolioCase=${encodeURIComponent(pathname)}#portfolio`;
   const isInternalBackLink = portfolioBackHref.startsWith('/');
   const visibleBackgroundSrc = isMobileCover && mobileBackgroundSrc ? mobileBackgroundSrc : backgroundSrc;
@@ -201,15 +201,32 @@ export const CaseCover = ({
       setCoverLoaded(false);
     };
 
-    updateCoverMode();
+    // Initial mode is already set above. Resetting here can hide an image
+    // that loaded before this effect ran (notably in WebKit).
     media.addEventListener('change', updateCoverMode);
     return () => media.removeEventListener('change', updateCoverMode);
   }, []);
 
   useLayoutEffect(() => {
-    setCoverLoaded(false);
-    loadedCoverImagesRef.current.clear();
-  }, [visibleBackgroundSrc]);
+    const images = Array.from(coverPanelRef.current?.querySelectorAll('img') ?? []);
+    const updateLoaded = () => {
+      setCoverLoaded(images.length > 0 && images.every((image) => image.complete));
+    };
+
+    // Cached images can finish before React attaches an onLoad handler.
+    images.forEach((image) => {
+      image.addEventListener('load', updateLoaded);
+      image.addEventListener('error', updateLoaded);
+    });
+    updateLoaded();
+
+    return () => {
+      images.forEach((image) => {
+        image.removeEventListener('load', updateLoaded);
+        image.removeEventListener('error', updateLoaded);
+      });
+    };
+  }, [visibleBackgroundSrc, isMobileCover]);
 
   useEffect(() => {
     if (!coverLoaded) {
@@ -236,17 +253,6 @@ export const CaseCover = ({
 
     return preloadFollowingCases();
   }, [coverLoaded, pathname]);
-
-  const handleCoverLoad = (imageName: string) => {
-    loadedCoverImagesRef.current.add(imageName);
-
-    const requiredImageCount = isMobileCover && mobileBackgroundSrc ? 1 : 2;
-    if (loadedCoverImagesRef.current.size < requiredImageCount) {
-      return;
-    }
-
-    setCoverLoaded(true);
-  };
 
   return (
     <section className="case-cover" data-reveal>
@@ -279,7 +285,7 @@ export const CaseCover = ({
         </div>
       </div>
 
-      <div className={`case-cover__panel${coverLoaded ? ' case-cover__panel--loaded' : ''}`}>
+      <div ref={coverPanelRef} className={`case-cover__panel${coverLoaded ? ' case-cover__panel--loaded' : ''}`}>
         <div className="case-cover__skeleton" aria-hidden />
         {isMobileCover && mobileBackgroundSrc ? (
           <img
@@ -290,8 +296,6 @@ export const CaseCover = ({
             loading="eager"
             decoding="async"
             fetchPriority="high"
-            onLoad={() => handleCoverLoad('mobile')}
-            onError={() => handleCoverLoad('mobile')}
           />
         ) : (
           <>
@@ -303,8 +307,6 @@ export const CaseCover = ({
               loading="eager"
               decoding="async"
               fetchPriority="high"
-              onLoad={() => handleCoverLoad('main')}
-              onError={() => handleCoverLoad('main')}
             />
             <img
               className="case-cover__bg case-cover__bg--mirror"
@@ -314,8 +316,6 @@ export const CaseCover = ({
               loading="eager"
               decoding="async"
               fetchPriority="high"
-              onLoad={() => handleCoverLoad('mirror')}
-              onError={() => handleCoverLoad('mirror')}
             />
           </>
         )}

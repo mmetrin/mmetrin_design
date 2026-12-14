@@ -28,9 +28,9 @@ const CASE_SECTIONS = [
   { id: 'partners', title: 'Т‑Партнеры' },
   { id: 'time', title: 'Time' },
   { id: 'jump', title: 'Jump.Finance' },
-  { id: 'ai-t-fusion', title: 'AI и T‑Fusion' },
+  { id: 'ai-t-fusion', title: 'AI и T‑Fusion' },
   { id: 'final-result', title: 'Результат' },
-  { id: 'reflection', title: 'Что я вынесла' },
+  { id: 'reflection', title: 'Что я вынесла' },
 ];
 
 const EXAMPLE_IMAGE_NAMES = [
@@ -89,7 +89,7 @@ export const VisualsAiCasePage = () => {
 
         <div className="duplicate-applications-case__cover">
           <CaseCover
-            title="3D- и AI‑визуалы для Т‑Банка, Долями и Росбанка"
+            title="3D- и AI‑визуалы для Т‑Банка, Долями и Росбанка"
             projectHref="https://www.tbank.ru/cards/debit-cards/"
             projectLabel="tbank.ru/cards/debit-cards"
             backgroundSrc={`${CASE_IMAGE_PATH}/cover.jpg`}
@@ -125,12 +125,12 @@ export const VisualsAiCasePage = () => {
               участвовала в миграции Росбанка и помогала внедрять AI‑пайплайны в команды 3D.
             </p>
             <ExternalPill href="https://web.archive.org/web/20240626035721/https://www.tbank.ru/">
-              Моя 3D на tbank.ru
+              Моя 3D на tbank.ru
             </ExternalPill>
           </CaseText>
           <VisualsAiImage
             name="card-01-tbank-main"
-            alt="3D‑визуал на главной странице tbank.ru"
+            alt="3D‑визуал на главной странице tbank.ru"
           />
 
           <CaseHeading id="dolyame">Долями</CaseHeading>
@@ -148,10 +148,10 @@ export const VisualsAiCasePage = () => {
           </CaseText>
           <VisualsAiImage name="card-02-dolyame" alt="3D‑иллюстрации категорий Долями" />
 
-          <CaseHeading id="b2b-redesign">Система редизайна для Т‑Бизнеса</CaseHeading>
+          <CaseHeading id="b2b-redesign">Система редизайна для Т‑Бизнеса</CaseHeading>
           <CaseText>
             <p>
-              Т‑Банк — онлайн‑банк, большая экосистема. Когда я стала лидом неавторизованного веба B2B‑направления
+              Т‑Банк — онлайн‑банк, большая экосистема. Когда я стала лидом неавторизованного веба B2B‑направления
               Т‑Банка, платформа переживала редизайн: Т‑Бизнес переходил на новую палитру.
             </p>
             <p>
@@ -161,7 +161,7 @@ export const VisualsAiCasePage = () => {
           </CaseText>
           <VisualsAiImage
             name="card-03-b2b-before"
-            alt="Быстрая замена 3D‑визуалов до системного редизайна"
+            alt="Быстрая замена 3D‑визуалов до системного редизайна"
           />
 
           <CaseSubheading id="system">Система</CaseSubheading>
@@ -188,11 +188,11 @@ export const VisualsAiCasePage = () => {
           </CaseText>
           <VisualsAiImage
             name="card-04-registration-ip"
-            alt="Редизайн страницы регистрации ИП в Т‑Бизнесе"
+            alt="Редизайн страницы регистрации ИП в Т‑Бизнесе"
           />
           <CaseText>
             <p>
-              Главная сложность была не в самом редизайне, а в том, что{' '}
+              Главная сложность была не в самом редизайне, а в том, что{' '}
               <span className="visuals-ai-case__marker">
                 команда продолжала запускать продуктовые и маркетинговые задачи
               </span>
@@ -205,12 +205,12 @@ export const VisualsAiCasePage = () => {
             alt="Итог системного редизайна Т‑Бизнеса"
           />
           <CaseBanner>
-            В кейсе показаны публичные интерфейсы и обобщённое описание моей роли. Точные метрики, внутренние данные и детали эксперимента не раскрываются.
+            В кейсе показаны публичные интерфейсы и обобщённое описание моей роли. Точные метрики, внутренние данные и детали эксперимента не раскрываются.
           </CaseBanner>
 
           <CaseSubheading id="collaboration">Кросскомандное взаимодействие</CaseSubheading>
           <CaseText>
-            <p>Переход Т‑Бизнеса в новый стиль был не только задачей внутри веба.</p>
+            <p>Переход Т‑Бизнеса в новый стиль был не только задачей внутри веба.</p>
             <p>
               Мне и моей команде нужно было много работать кросс‑командно: с бренд‑дизайном,
               3D‑командами, продуктами и другими специалистами в зоне публичного веба.
@@ -218,23 +218,23 @@ export const VisualsAiCasePage = () => {
           </CaseText>
           <VisualsAiImage
             name="card-06-cross-team"
-            alt="Кросскомандная работа над стилем 3D для Т‑Бизнеса"
+            alt="Кросскомандная работа над стилем 3D для Т‑Бизнеса"
           />
 
           <CaseHeading id="examples">Ещё красивые примеры</CaseHeading>
           <CaseText>
             <p>
-              В текущем облике публичного веба Т-Бизнеса есть большой вклад моей команды. Я участвовала в создании части страниц сама, а остальные сопровождала как лид и ревьюер.
+              В текущем облике публичного веба Т-Бизнеса есть большой вклад моей команды. Я участвовала в создании части страниц сама, а остальные сопровождала как лид и ревьюер.
             </p>
             <ExternalPill href="https://www.tbank.ru/business/">tbank.ru/business</ExternalPill>
           </CaseText>
           <VisualsAiImage
             name="card-07-business-examples"
-            alt="Примеры визуалов на страницах Т‑Бизнеса"
+            alt="Примеры визуалов на страницах Т‑Бизнеса"
           />
           <VisualsAiImage
             name="card-08-navigation-result"
-            alt="Рост кликов по навигации после обновления 3D‑иконок"
+            alt="Рост кликов по навигации после обновления 3D‑иконок"
           />
           <CaseText className="visuals-ai-case__spaced-text">
             <p>Эту страничку и 3D для крупной рекламной кампании создавала я:</p>
@@ -244,14 +244,14 @@ export const VisualsAiCasePage = () => {
           </CaseText>
           <VisualsAiImage
             name="card-09-corporate-offer"
-            alt="3D‑визуалы для крупной рекламной кампании Т‑Бизнеса"
+            alt="3D‑визуалы для крупной рекламной кампании Т‑Бизнеса"
           />
           <CaseText className="visuals-ai-case__spaced-text">
             <p>Ещё мои работы и визуалы:</p>
           </CaseText>
           <VisualsAiImage
             name="card-10-credit-currency"
-            alt="Визуалы для страниц кредитов и валюты Т‑Бизнеса"
+            alt="Визуалы для страниц кредитов и валюты Т‑Бизнеса"
           />
           <CaseText className="visuals-ai-case__spaced-text">
             <p>Работы и визуалы моей команды:</p>
@@ -267,11 +267,11 @@ export const VisualsAiCasePage = () => {
           </div>
           <VisualsAiImage
             name="card-16-business-card-before-after"
-            alt="До и после обновления страницы бизнес‑карты"
+            alt="До и после обновления страницы бизнес‑карты"
           />
           <VisualsAiImage
             name="card-17-redesign-result"
-            alt="Итог редизайна Т‑Бизнеса меньше чем за год"
+            alt="Итог редизайна Т‑Бизнеса меньше чем за год"
           />
 
           <CaseHeading id="rosbank">Росбанк: миграция на новую платформу</CaseHeading>
@@ -290,18 +290,18 @@ export const VisualsAiCasePage = () => {
           </CaseText>
           <VisualsAiImage
             name="card-18-rosbank"
-            alt="Миграция публичного веба Росбанка на новую платформу"
+            alt="Миграция публичного веба Росбанка на новую платформу"
           />
           <VisualsAiImage
             name="card-19-rosbank-result"
-            alt="Итог миграции Росбанка меньше чем за полгода"
+            alt="Итог миграции Росбанка меньше чем за полгода"
           />
 
           <CaseHeading id="partners">Т‑Партнеры</CaseHeading>
           <CaseText>
             <p>Также на дизайн-поддержке моей команды был сервис партнёрской программы Т‑Партнёры.</p>
             <p>
-              Когда сервис появился в вебе, я проектировала структуру страниц и первые карты сайта
+              Когда сервис появился в вебе, я проектировала структуру страниц и первые карты сайта
               согласовывала с оунерами. 3D, форму и страницы, приложенные ниже, собирала тоже я.
             </p>
             <ExternalPill href="https://partners.tbank.ru/">partners.tbank.ru</ExternalPill>
@@ -329,22 +329,22 @@ export const VisualsAiCasePage = () => {
               В параллель с Т‑Бизнесом я работала над сервисом для расчётов и документооборота
               с физлицами Jump.Finance и системой управления такси Jump.Taxi.
             </p>
-            <p>Публичные страницы и 3D-визуалы для этих сервисов создавались внутри моей команды. Часть материалов я проектировала самостоятельно, остальные сопровождала как лид и ревьюер.</p>
+            <p>Публичные страницы и 3D-визуалы для этих сервисов создавались внутри моей команды. Часть материалов я проектировала самостоятельно, остальные сопровождала как лид и ревьюер.</p>
             <div className="visuals-ai-case__pill-row">
               <ExternalPill href="https://jump.finance/">jump.finance</ExternalPill>
               <ExternalPill href="https://jump.taxi/">jump.taxi</ExternalPill>
             </div>
           </CaseText>
-          <VisualsAiImage name="card-22-jump" alt="Страницы Jump.Finance и Jump.Taxi" />
+          <VisualsAiImage name="card-22-jump" alt="Страницы Jump.Finance и Jump.Taxi" />
 
           <CaseHeading id="ai-t-fusion">AI и T‑Fusion</CaseHeading>
           <CaseText>
             <p>
-              Я ротировалась в команду T-Fusion, которая развивала инструменты генерации изображений для рабочих задач дизайнеров.
+              Я ротировалась в команду T-Fusion, которая развивала инструменты генерации изображений для рабочих задач дизайнеров.
             </p>
             <p>
               Я была лидом со стороны дизайна. Моя задача была не «генерировать ради генерации»,
-              а искать, где{' '}
+              а искать, где{' '}
               <span className="visuals-ai-case__marker">
                 AI действительно помогает командам быстрее работать с визуалом
               </span>
@@ -354,7 +354,7 @@ export const VisualsAiCasePage = () => {
           <CaseTextListLike>
             <p>Что я делала:</p>
             <ul>
-              <li>готовила визуальные материалы для экспериментов и участвовала в адаптации генеративных моделей под разные стилистические задачи</li>
+              <li>готовила визуальные материалы для экспериментов и участвовала в адаптации генеративных моделей под разные стилистические задачи</li>
               <li>участвовала в экспериментах с LoRA</li>
               <li>тестировала генерации под разные визуальные направления</li>
               <li>плотно работала с разработчиками</li>
@@ -376,7 +376,7 @@ export const VisualsAiCasePage = () => {
           </CaseTextListLike>
           <div className="visuals-ai-case__result-banner">
             <CaseBanner>
-              В кейсе показаны публичные интерфейсы и обобщённое описание моей роли. Точные метрики, внутренние данные и детали эксперимента не раскрываются.
+              В кейсе показаны публичные интерфейсы и обобщённое описание моей роли. Точные метрики, внутренние данные и детали эксперимента не раскрываются.
             </CaseBanner>
           </div>
 
@@ -385,7 +385,7 @@ export const VisualsAiCasePage = () => {
             <p>Этот кейс не про то, что я делала красивые 3D‑картинки.</p>
             <p>
               Он про то, как визуальное направление становится частью продуктовой системы.
-              Когда у тебя тысячи страниц, ограниченный ресурс и новый бренд, дизайн‑лиду важно
+              Когда у тебя тысячи страниц, ограниченный ресурс и новый бренд, дизайн‑лиду важно
               не только рисовать и ревьюить, но и выстраивать процесс: понимать трафик,
               договариваться с командами, чистить лишнее, влиять на гайды и помогать команде
               запускать изменения без хаоса.

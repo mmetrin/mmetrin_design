@@ -1,5 +1,11 @@
 // Generated from public/images/cases. Keeps deferred media from collapsing page layout.
 export const CASE_IMAGE_DIMENSIONS: Record<string, readonly [number, number]> = {
+  '/images/cases/ads-conf/hero.jpg': [1440, 1000],
+  '/images/cases/ads-conf/hero-mobile.jpg': [1170, 2532],
+  '/images/cases/ads-conf/programme.jpg': [1440, 1000],
+  '/images/cases/ads-conf/programme-mobile.jpg': [390, 844],
+  '/images/cases/ads-conf/registration.jpg': [1440, 1000],
+  '/images/cases/ads-conf/registration-mobile.jpg': [390, 1050],
   '/images/cases/ai-speech/01.png': [2256, 1300],
   '/images/cases/ai-speech/02.png': [2256, 2540],
   '/images/cases/ai-speech/03.png': [2256, 2028],

@@ -643,6 +643,12 @@
 }
 
 @media (max-width: 480px) {
+  html:has(.mobile-menu--open),
+  body:has(.mobile-menu--open) {
+    overflow: hidden;
+    overscroll-behavior-y: none;
+  }
+
   .mobile-menu {
     display: flex;
     flex-direction: column;
@@ -658,6 +664,8 @@
   }
 
   .mobile-menu--open {
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
     opacity: 1;
     pointer-events: auto;
   }
@@ -685,7 +693,7 @@
   }
 
   .mobile-menu__body {
-    flex: 1;
+    flex: 1 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;

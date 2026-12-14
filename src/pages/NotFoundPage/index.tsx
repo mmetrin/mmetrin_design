@@ -12,7 +12,7 @@ export const NotFoundPage = () => {
         <div className="contact-section__inner">
           <div className="contact-section__heading-group">
             <h1 className="contact-section__title">Блин, такой страницы нет</h1>
-            <p className="contact-section__subtitle">Но вы всё еще можете предложить мне работу :))</p>
+            <p className="contact-section__subtitle">Но вы всё еще можете предложить мне работу :))</p>
           </div>
 
           <div className="contact-section__actions">
@@ -20,7 +20,7 @@ export const NotFoundPage = () => {
               href={publicPath('#portfolio')}
               className="contact-section__cta-btn"
             >
-              вернуться к портфолио
+              вернуться к портфолио
             </a>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { Fragment, useState, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { publicPath } from '../../utils/publicPath';
 import './PortfolioSection.css';
@@ -28,9 +28,20 @@ export interface PortfolioCardData {
 
 export const MAIN_CARDS: PortfolioCardData[] = [
   {
+    title: 'Спецпроект: Флагманская конференция МТС Ads',
+    description:
+      'Вместе с командой проработали концепцию, связанную с кинопоказом. Придумали, как воплотить идеи в публичном вебе. И я собрала ключевой визуал под подсветкой лучами проектора',
+    link: 'marketing.mts.ru/conf',
+    linkHref: 'https://marketing.mts.ru/conf/',
+    tags: ['дизайн и код', 'спецпроект'],
+    image: publicPath('/images/cases/ads-conf/hero.jpg'),
+    filters: ['all', 'b2b'],
+    caseHref: '/cases/ads-conf',
+  },
+  {
     title: 'Революция формы карты Black: от гипотез до роста конверсии',
     description:
-      'Через серию UX‑улучшений повысила конверсию и утили → форма стала основой для других карточных продуктов',
+      'Через серию UX‑улучшений повысила конверсию и утили → форма стала основой для других карточных продуктов',
     link: 'tbank.ru/cards/tinkoff-black',
     linkHref: 'https://www.tbank.ru/cards/debit-cards/tinkoff-black/',
     tags: ['исследования', 'A/B‑тесты'],
@@ -39,9 +50,9 @@ export const MAIN_CARDS: PortfolioCardData[] = [
     caseHref: '/cases/black',
   },
   {
-    title: 'Как UX‑решение сократило повторные заявки почти до нуля',
+    title: 'Как UX‑решение сократило повторные заявки почти до нуля',
     description:
-      'Спроектировала новые сценарии → результат превзошел целевые показатели, снизил ручную обработку заявок, и масштабировался на все продукты',
+      'Спроектировала новые сценарии → результат превзошел целевые показатели, снизил ручную обработку заявок, и масштабировался на все продукты',
     link: 'tbank.ru/cards/debit-cards',
     linkHref: 'https://www.tbank.ru/cards/debit-cards/',
     tags: ['исследования', 'A/B‑тесты'],
@@ -50,9 +61,9 @@ export const MAIN_CARDS: PortfolioCardData[] = [
     caseHref: '/cases/duplicates',
   },
   {
-    title: 'Веб для рекламных 360-кампаний Т‑Бизнеса',
+    title: 'Веб для рекламных 360-кампаний Т‑Бизнеса',
     description:
-      'Как я лидила дизайн веб‑страниц для многомиллионных кампаний и пересобрала hero‑блок, чтобы оффер, УТП и форма заявки работали с первого экрана',
+      'Как я лидила дизайн веб‑страниц для многомиллионных кампаний и пересобрала hero‑блок, чтобы оффер, УТП и форма заявки работали с первого экрана',
     link: 'tbank.ru/business/registration-ip/form/niches',
     linkHref: 'https://www.tbank.ru/business/registration-ip/form/niches/',
     tags: ['A/B‑тесты', 'B2B'],
@@ -61,9 +72,9 @@ export const MAIN_CARDS: PortfolioCardData[] = [
     caseHref: '/cases/marketing-sme',
   },
   {
-    title: 'Как оформление карты Junior стало семейным сценарием',
+    title: 'Как оформление карты Junior стало семейным сценарием',
     description:
-      'Серия UX‑тестов вокруг одного сценария: ребёнок хочет карту → родитель её оформляет, а банк не теряет потенциального клиента на пол пути',
+      'Серия UX‑тестов вокруг одного сценария: ребёнок хочет карту → родитель её оформляет, а банк не теряет потенциального клиента на пол пути',
     link: 'tbank.ru/cards/junior',
     linkHref: 'https://www.tbank.ru/cards/debit-cards/tinkoff-black/junior/',
     tags: ['A/B‑тесты'],
@@ -74,7 +85,7 @@ export const MAIN_CARDS: PortfolioCardData[] = [
   {
     title: 'Акционные дизайны дебетовки для разных аудиторий',
     description:
-      'Я проектировала промо‑сценарии для карты Т‑Банка, где дизайн становился частью оффера: помогал говорить с разной ЦА во время крупных акций',
+      'Я проектировала промо‑сценарии для карты Т‑Банка, где дизайн становился частью оффера: помогал говорить с разной ЦА во время крупных акций',
     link: 'tbank.ru/tinkoff-black/foreign',
     linkHref: 'https://www.tbank.ru/cards/debit-cards/tinkoff-black/foreign/',
     tags: ['3D', 'арт‑дирекшн', 'B2B'],
@@ -83,7 +94,7 @@ export const MAIN_CARDS: PortfolioCardData[] = [
     caseHref: '/cases/promo-debit',
   },
   {
-    title: '3D- и AI‑визуалы для Т‑Банка, Долями и Росбанка',
+    title: '3D- и AI‑визуалы для Т‑Банка, Долями и Росбанка',
     description: 'Сама создавала 3D, ревьюила визуалы публичного веба, собирала AI‑пайплайны и помогала командам быстрее запускать страницы',
     link: 'Т‑Банк веб',
     linkHref: '#',
@@ -95,7 +106,7 @@ export const MAIN_CARDS: PortfolioCardData[] = [
   {
     title: 'Долями. Раздел статей и 3D',
     description: 'Как я спроектировала шаблонную систему контента, которая помогла расти SEO‑трафику, объяснять продукт партнёрам и быстрее публиковать новые материалы',
-    link: 'dolyame.ru и мобильное приложение',
+    link: 'dolyame.ru и мобильное приложение',
     linkHref: 'https://dolyame.ru/',
     tags: ['3D', 'арт‑дирекшн'],
     image: publicPath('/images/portfolio/card-07.png'),
@@ -104,9 +115,9 @@ export const MAIN_CARDS: PortfolioCardData[] = [
   },
 
   {
-    title: 'Как я выстроила дизайн‑процессы для большого B2B‑веба',
+    title: 'Как я выстроила дизайн‑процессы для большого B2B‑веба',
     description:
-      'Кейс о дизайн‑лидерстве, систематизации процессов и работе с качеством в большом потоке продуктовых, маркетинговых и сервисных задач.',
+      'Кейс о дизайн‑лидерстве, систематизации процессов и работе с качеством в большом потоке продуктовых, маркетинговых и сервисных задач.',
     link: 'Т‑Банк веб',
     linkHref: '#',
     tags: ['B2B', 'лидерство'],
@@ -126,9 +137,9 @@ export const MAIN_CARDS: PortfolioCardData[] = [
     caseHref: '/cases/ceramics-ai',
   },
   {
-    title: 'AI‑агент для инженерной IT‑конференции T‑Sync Conf',
+    title: 'AI‑агент для инженерной IT‑конференции T‑Sync Conf',
     description:
-      'Как я за неделю спроектировала mobile‑first MVP для инженерной конференции',
+      'Как я за неделю спроектировала mobile‑first MVP для инженерной конференции',
     link: 'Т‑Банк веб',
     linkHref: '#',
     tags: ['AI', 'арт‑дирекшн'],
@@ -163,10 +174,10 @@ export const MAIN_CARDS: PortfolioCardData[] = [
 
 const PRE_2023_CARDS: PortfolioCardData[] = [
   {
-    title: 'AI‑сервис для онлайн логопедии. Стартап с нуля',
+    title: 'AI‑сервис для онлайн логопедии. Стартап с нуля',
     description:
-      'Спроектировала сервис подбора расчетно‑кассового обслуживания (РКО), который помогает разобраться в условиях без изучения десятков страниц документов',
-    link: 'макеты в figma',
+      'Спроектировала сервис подбора расчетно‑кассового обслуживания (РКО), который помогает разобраться в условиях без изучения десятков страниц документов',
+    link: 'макеты в figma',
     linkHref: '#',
     tags: ['веб‑приложение', '2D', '3D'],
     image: publicPath('/images/portfolio/card-11.png'),
@@ -191,7 +202,7 @@ const PRE_2023_CARDS: PortfolioCardData[] = [
     title: 'Магазин дизайнерских ламп',
     description:
       'E-commerce концепт для бренда ламп, где я показала работу с визуальной подачей продукта, композицией и аккуратным UI для каталога',
-    link: 'макеты в figma',
+    link: 'макеты в figma',
     linkHref: '#',
     tags: ['многостраничник'],
     image: publicPath('/images/portfolio/card-13.png'),
@@ -201,10 +212,10 @@ const PRE_2023_CARDS: PortfolioCardData[] = [
     caseHref: '/cases/lamps',
   },
   {
-    title: 'Аренда авто и мотоциклов по миру',
+    title: 'Аренда авто и мотоциклов по миру',
     description:
-      'Редизайн сайта для аренды авто и мотоциклов. Я обновила структуру и визуальный стиль, чтобы пользователь быстрее находил подходящий транспорт и сразу понимал условия выбора',
-    link: 'макеты в figma',
+      'Редизайн сайта для аренды авто и мотоциклов. Я обновила структуру и визуальный стиль, чтобы пользователь быстрее находил подходящий транспорт и сразу понимал условия выбора',
+    link: 'макеты в figma',
     linkHref: '#',
     tags: ['веб‑приложение'],
     image: publicPath('/images/portfolio/card-14.png'),
@@ -225,10 +236,10 @@ const PRE_2023_CARDS: PortfolioCardData[] = [
   //   figmaLink: '#',
   // },
   {
-    title: 'Дашборд. Аналитика и статистика по таск‑трекеру',
+    title: 'Дашборд. Аналитика и статистика по таск‑трекеру',
     description:
       'Концепт дашборда для управления командными задачами. Я собрала интерфейс, где можно быстро отслеживать прогресс, нагрузку и ключевые показатели проекта',
-    link: 'макеты в figma',
+    link: 'макеты в figma',
     linkHref: '#',
     tags: ['дашборд'],
     image: publicPath('/images/portfolio/card-16.png'),
@@ -240,8 +251,8 @@ const PRE_2023_CARDS: PortfolioCardData[] = [
   {
     title: 'Телефонный секретарь Маша',
     description:
-      'Спроектировала веб-версию личного кабинета для сервиса телефонного секретаря с расшифровками звонков',
-    link: 'макеты в figma',
+      'Спроектировала веб-версию личного кабинета для сервиса телефонного секретаря с расшифровками звонков',
+    link: 'макеты в figma',
     linkHref: '#',
     tags: ['личный веб‑кабинет'],
     image: publicPath('/images/portfolio/card-17.png'),
@@ -251,10 +262,10 @@ const PRE_2023_CARDS: PortfolioCardData[] = [
     caseHref: '/cases/masha-secretary',
   },
   {
-    title: 'Тур по Исландии',
+    title: 'Тур по Исландии',
     description:
-      'Концепт лендинга для тревел-проекта об Исландии. Собрала атмосферную промо-страницу с крупными изображениями, холодной палитрой и простым сценарием, чтобы сайт сразу передавал ощущение путешествия',
-    link: 'макеты в figma',
+      'Концепт лендинга для тревел-проекта об Исландии. Собрала атмосферную промо-страницу с крупными изображениями, холодной палитрой и простым сценарием, чтобы сайт сразу передавал ощущение путешествия',
+    link: 'макеты в figma',
     linkHref: '#',
     tags: ['лендинг'],
     image: publicPath('/images/portfolio/card-18.png'),
@@ -266,8 +277,8 @@ const PRE_2023_CARDS: PortfolioCardData[] = [
   {
     title: 'Модельное фэшн‑шоу',
     description:
-      'Лендинг для модельного шоу. Я собрала визуальную подачу и структуру страницы так, чтобы сайт сразу передавал атмосферу события и вёл пользователя к ключевой информации',
-    link: 'макеты в figma',
+      'Лендинг для модельного шоу. Я собрала визуальную подачу и структуру страницы так, чтобы сайт сразу передавал атмосферу события и вёл пользователя к ключевой информации',
+    link: 'макеты в figma',
     linkHref: '#',
     tags: ['лендинг'],
     image: publicPath('/images/portfolio/card-20.png'),
@@ -278,10 +289,10 @@ const PRE_2023_CARDS: PortfolioCardData[] = [
   },
 
   {
-    title: 'История Маяковского и Лили Брик',
+    title: 'История Маяковского и Лили Брик',
     description:
-      'Визуальный лонгрид о Лиле Брик и Маяковском. Я собрала страницу как цельную историю — через типографику, композицию и атмосферу русского авангарда',
-    link: 'макеты в figma',
+      'Визуальный лонгрид о Лиле Брик и Маяковском. Я собрала страницу как цельную историю — через типографику, композицию и атмосферу русского авангарда',
+    link: 'макеты в figma',
     linkHref: '#',
     tags: ['лонгрид'],
     image: publicPath('/images/portfolio/card-19.png'),
@@ -292,7 +303,7 @@ const PRE_2023_CARDS: PortfolioCardData[] = [
   {
     title: 'Продюсирование роликов актеров',
     description:
-      'Проект по созданию демороликов. Я проанализировала текущий сайт, предложила гипотезы для роста конверсии и подготовила интерактивные прототипы с разными визуальными направлениями',
+      'Проект по созданию демороликов. Я проанализировала текущий сайт, предложила гипотезы для роста конверсии и подготовила интерактивные прототипы с разными визуальными направлениями',
     link: 'reelarc.com',
     linkHref: 'http://reelarc.com/',
     tags: ['лендинг'],
@@ -378,10 +389,10 @@ const GlobeIcon = () => (
 const CardTags = ({ tags }: { tags: string[] }) => (
   <div className="portfolio-card__tags">
     {tags.map((tag, i) => (
-      <span key={tag}>
-        {i > 0 && <span className="portfolio-card__dot">•</span>}
-        {tag}
-      </span>
+      <Fragment key={tag}>
+        {i > 0 && <span className="portfolio-card__dot" aria-hidden="true" />}
+        <span>{tag}</span>
+      </Fragment>
     ))}
   </div>
 );
@@ -409,7 +420,7 @@ const CardLink = ({ card }: { card: PortfolioCardData }) => {
           rel="noreferrer"
         >
           <FigmaIcon />
-          <span className="portfolio-card__link-label">макеты в figma</span>
+          <span className="portfolio-card__link-label">макеты в figma</span>
         </a>
       </div>
     );
@@ -753,7 +764,7 @@ const PortfolioDivider = () => (
       Далее работы{' '}
       <span className="portfolio-section__divider-highlight">
         <DividerCursor />
-        до 2023 года
+        до 2023 года
         <DividerCursor right />
       </span>
     </p>
@@ -767,7 +778,7 @@ const PortfolioPre2023Notice = () => (
     </span>
     <p>
       Здесь мои ранние работы — пет-проекты, концепты для Behance и небольшие
-      коммерческие задачи. У них нет подробных описаний и замеренных метрик, зато есть
+      коммерческие задачи. У них нет подробных описаний и замеренных метрик, зато есть
       макеты в Figma
     </p>
   </aside>
@@ -780,7 +791,7 @@ const PortfolioFilters = ({
   activeFilter: string;
   onSelect: (id: string) => void;
 }) => (
-  <div className="portfolio-section__filters" role="group" aria-label="Фильтры по категории">
+  <div className="portfolio-section__filters" role="group" aria-label="Фильтры по категории">
     {FILTERS.map((f) => (
       <button
         key={f.id}

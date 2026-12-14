@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This is a Vite React + TypeScript portfolio site. Application code lives in `src/`, with routing in `src/router`, shared hooks in `src/hooks`, shared types in `src/types`, utilities in `src/utils`, and global styles in `src/styles/globals.css`. UI is organized by feature/component under `src/components/<ComponentName>/`, usually with `index.tsx` and a matching `<ComponentName>.css`. Page-level views live in `src/pages`. Static assets are split between imported source assets in `src/assets` and public browser-served files in `public/`, including `public/images`.
+This is a Vite React + TypeScript portfolio site. Application code lives in `src/`, with routing in `src/router`, shared hooks in `src/hooks`, shared types in `src/types`, utilities in `src/utils`, and global styles in `src/styles/globals.css`. UI is organized by feature/component under `src/components/<ComponentName>/`, usually with `index.tsx` and a matching `<ComponentName>.css`. Page-level views live in `src/pages`. Static assets are split between imported source assets in `src/assets` and public browser-served files in `public/`, including `public/images` and `public/videos/<case-name>/` for optimized screen recordings.
 
 ## Build, Test, and Development Commands
 
@@ -15,7 +15,7 @@ This is a Vite React + TypeScript portfolio site. Application code lives in `src
 
 ## Coding Style & Naming Conventions
 
-Use TypeScript and React function components. Follow the existing style: single quotes, semicolons, two-space indentation, named exports for components, and colocated CSS imports such as `import './Header.css';`. Component folders use PascalCase (`Header`, `PortfolioSection`), hooks use camelCase with a `use` prefix (`useReveal`), and CSS classes use BEM-like names (`full-header__cta`, `mobile-menu--open`). Keep public asset paths rooted at `/images/...` when referencing files from `public`.
+Use TypeScript and React function components. Follow the existing style: single quotes, semicolons, two-space indentation, named exports for components, and colocated CSS imports such as `import './Header.css';`. Component folders use PascalCase (`Header`, `PortfolioSection`), hooks use camelCase with a `use` prefix (`useReveal`), and CSS classes use BEM-like names (`full-header__cta`, `mobile-menu--open`). Keep public asset paths rooted at `/images/...` or `/videos/...` and resolve them through `publicPath` for GitHub Pages compatibility.
 
 ## Testing Guidelines
 

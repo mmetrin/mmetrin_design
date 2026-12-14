@@ -6,7 +6,7 @@ export const CaseOutroSection = () => (
   <section className="case-outro" data-reveal>
     <PortfolioSection
       id="case-more-work"
-      title="А еще читайте другие кейсы"
+      title="А еще читайте другие кейсы"
       mode="slider"
       showMoreLabel="показать другие кейсы"
       hideMoreLabel="скрыть другие кейсы"

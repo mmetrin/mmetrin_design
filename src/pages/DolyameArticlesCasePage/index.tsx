@@ -17,7 +17,7 @@ const CASE_IMAGE_PATH = publicPath('/images/cases/dolyame-articles');
 
 const CASE_SECTIONS = [
   { id: 'brief', title: 'Кратко' },
-  { id: 'client', title: 'Клиент и контекст' },
+  { id: 'client', title: 'Клиент и контекст' },
   { id: 'hypotheses', title: 'Гипотезы' },
   { id: 'solution', title: 'Решение' },
   { id: 'result', title: 'Результат' },
@@ -80,10 +80,10 @@ export const DolyameArticlesCasePage = () => {
             mobileBackgroundSrc={`${CASE_IMAGE_PATH}/cover-bg.jpg`}
             stats={[
               {
-                text: 'Запустила формат для быстрого выпуска статей. Без постоянного участия дизайнера и разработки',
+                text: 'Запустила формат для быстрого выпуска статей. Без постоянного участия дизайнера и разработки',
               },
               {
-                text: 'Погрузилась в незнакомую для себя продуктовую область в краткие сроки. Удалось повысить трафик и SEO‑выдачу',
+                text: 'Погрузилась в незнакомую для себя продуктовую область в краткие сроки. Удалось повысить трафик и SEO‑выдачу',
               },
             ]}
           />
@@ -118,7 +118,7 @@ export const DolyameArticlesCasePage = () => {
           </CaseText>
           <DolyameArticlesImage
             name="01-traffic-result"
-            alt="Статзначимый рост трафика и топ‑1 выдачи после выпуска статей Долями"
+            alt="Статзначимый рост трафика и топ‑1 выдачи после выпуска статей Долями"
           />
           <CaseText>
             <p>
@@ -133,7 +133,7 @@ export const DolyameArticlesCasePage = () => {
           </CaseText>
           <DolyameArticlesImage
             name="add_pic"
-            alt="Долями как BNPL‑сервис для оплаты покупок частями"
+            alt="Долями как BNPL‑сервис для оплаты покупок частями"
           />
           <CaseText>
             <p>
@@ -193,7 +193,7 @@ export const DolyameArticlesCasePage = () => {
           </CaseText>
           <DolyameArticlesImage
             name="02-article-template"
-            alt="Шаблон статьи Долями на десктопе и мобильном устройстве"
+            alt="Шаблон статьи Долями на десктопе и мобильном устройстве"
           />
           <CaseText>
             <p>
@@ -209,7 +209,7 @@ export const DolyameArticlesCasePage = () => {
           </CaseText>
           <DolyameArticlesImage
             name="03-mobile-navigation"
-            alt="Улучшенный блок содержания статьи Долями в мобильной версии"
+            alt="Улучшенный блок содержания статьи Долями в мобильной версии"
           />
           <CaseText>
             <p>
@@ -230,13 +230,13 @@ export const DolyameArticlesCasePage = () => {
           </CaseText>
           <DolyameArticlesImage
             name="05-result"
-            alt="Рост трафика B2B‑страниц Долями и топ‑1 в поисковой выдаче"
+            alt="Рост трафика B2B‑страниц Долями и топ‑1 в поисковой выдаче"
           />
           <CaseText>
             <p>
-              Один из материалов использовали в коммуникации с B2B‑партнёрами во время раскатки
+              Один из материалов использовали в коммуникации с B2B‑партнёрами во время раскатки
               продуктового изменения. Он помогал объяснить новую механику и снижать напряжение
-              вокруг запуска.
+              вокруг запуска.
             </p>
             <p>
               Статья «Что такое BNPL‑сервис и зачем он бизнесу в России» —{' '}
@@ -255,7 +255,7 @@ export const DolyameArticlesCasePage = () => {
           </CaseText>
           <div className="dolyame-articles-case__result-banner">
             <CaseBanner>
-              В кейсе показаны публичные интерфейсы и обобщённое описание моей роли. Точные метрики, внутренние данные и детали эксперимента не раскрываются.
+              В кейсе показаны публичные интерфейсы и обобщённое описание моей роли. Точные метрики, внутренние данные и детали эксперимента не раскрываются.
             </CaseBanner>
           </div>
 

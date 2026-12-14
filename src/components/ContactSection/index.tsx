@@ -82,8 +82,8 @@ export const ContactSection = () => (
   <section className="contact-section" id="contact">
     <div className="contact-section__inner">
       <div className="contact-section__heading-group">
-        <h2 className="contact-section__title">Свяжитесь со мной сейчас</h2>
-        <p className="contact-section__subtitle">или скопируйте и сохраните мои контакты на попозже :)</p>
+        <h2 className="contact-section__title">Свяжитесь со мной сейчас</h2>
+        <p className="contact-section__subtitle">или скопируйте и сохраните мои контакты на попозже :)</p>
       </div>
 
       <div className="contact-section__actions">
@@ -93,7 +93,7 @@ export const ContactSection = () => (
           rel="noreferrer"
           className="contact-section__cta-btn"
           >
-          написать в телеграм
+          написать в телеграм
         </a>
 
         <div className="contact-section__links">

@@ -2,7 +2,7 @@
 .portfolio-section {
   width: 100%;
   background: #ffffff;
-  padding: 150px 156px 0;
+  padding: 150px 40px 0;
 }
 
 .portfolio-section__inner {
@@ -46,8 +46,12 @@
 
 .portfolio-section__row {
   display: grid;
-  grid-template-columns: 552px 552px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
+}
+
+.portfolio-section__row > .portfolio-card {
+  width: 100%;
 }
 
 .portfolio-section__slider {
@@ -143,8 +147,10 @@
 
 .portfolio-card__meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 2px 4px;
   font-family: var(--font-sf-pro-display);
   font-size: 15px;
   line-height: 1.3;
@@ -153,12 +159,14 @@
 
 .portfolio-card__link-wrap {
   flex-shrink: 0;
+  max-width: 100%;
 }
 
 .portfolio-card__links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 30px;
+  gap: 2px 30px;
 }
 
 .portfolio-card__link {
@@ -196,13 +204,16 @@
 .portfolio-card__tags {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   color: #908fa3;
   white-space: nowrap;
 }
 
 .portfolio-card__dot {
-  margin: 0 2px;
+  flex: 0 0 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .portfolio-card__image {
@@ -426,6 +437,36 @@
   padding-bottom: 56px;
 }
 
+@media (width > 480px) {
+  .hero-section + .portfolio-section {
+    padding-top: 104px;
+  }
+
+  .portfolio-section__row > .portfolio-card {
+    height: auto;
+  }
+
+  .portfolio-section__row .portfolio-card__info {
+    flex-grow: 1;
+    height: auto;
+    min-height: 270px;
+    gap: 12px;
+  }
+}
+
+@media (480px < width <= 1024px) {
+  .portfolio-section__row {
+    grid-template-columns: minmax(0, 552px);
+    justify-content: center;
+    row-gap: 50px;
+  }
+
+  .portfolio-section__divider-text {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 /* ════════════════════════════════════════════════════════════
    MOBILE  ≤ 480 px
 ════════════════════════════════════════════════════════════ */
@@ -474,7 +515,6 @@
     display: flex;
     flex-direction: column;
     gap: 30px;
-    width: 100vw;
   }
 
   .portfolio-card {
@@ -519,10 +559,7 @@
     display: none;
   }
 
-  /* Meta row: allow wrapping on narrow cards */
   .portfolio-card__meta {
-    flex-wrap: wrap;
-    gap: 2px 4px;
     align-items: stretch;
   }
 

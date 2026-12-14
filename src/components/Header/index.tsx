@@ -102,7 +102,7 @@ export const FullHeader = () => {
               <div className="full-header__status-dot-wrap">
                 <span className="full-header__status-dot" />
               </div>
-              <span className="full-header__status-text">открыта к предложениям</span>
+              <span className="full-header__status-text">уже работаю в классной компании</span>
             </div>
           </div>
         </div>
@@ -114,12 +114,12 @@ export const FullHeader = () => {
         </nav>
 
         <a href={TELEGRAM_URL} target="_blank" rel="noreferrer" className="full-header__cta">
-          <span className="full-header__cta-text">написать в telegram</span>
+          <span className="full-header__cta-text">написать в telegram</span>
           <span className="full-header__cta-icon"><ArrowIcon /></span>
         </a>
 
         <div className="full-header__mobile-actions">
-          <a href={TELEGRAM_URL} target="_blank" rel="noreferrer" className="full-header__mobile-tg" aria-label="Написать в Telegram">
+          <a href={TELEGRAM_URL} target="_blank" rel="noreferrer" className="full-header__mobile-tg" aria-label="Написать в Telegram">
             <TelegramMobileIcon />
           </a>
           <button type="button" className="full-header__mobile-menu" aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'} onClick={() => setMenuOpen(o => !o)}>
@@ -129,7 +129,7 @@ export const FullHeader = () => {
       </div>
 
       {/* Full-screen menu overlay */}
-      <div className={`mobile-menu${menuOpen ? ' mobile-menu--open' : ''}`} aria-hidden={!menuOpen}>
+      <div className={`mobile-menu${menuOpen ? ' mobile-menu--open' : ''}`} inert={!menuOpen} aria-hidden={!menuOpen}>
         <div className="mobile-menu__top">
           <button type="button" className="mobile-menu__close" aria-label="Закрыть меню" onClick={closeMenu}>
             <CloseIcon />
@@ -142,7 +142,7 @@ export const FullHeader = () => {
             ))}
           </nav>
           <a href={TELEGRAM_URL} target="_blank" rel="noreferrer" className="mobile-menu__cta" onClick={closeMenu}>
-            <span>написать в telegram</span>
+            <span>написать в telegram</span>
             <ArrowIcon />
           </a>
         </div>
@@ -292,7 +292,7 @@ export const StickyHeader = () => {
             <span className="sticky-header__name-text">Катерина Михайлова</span>
             <div className="sticky-header__status">
               <span className="sticky-header__status-dot" />
-              <span className="sticky-header__status-text">открыта к предложениям</span>
+              <span className="sticky-header__status-text">уже работаю в классной компании</span>
             </div>
           </div>
         </div>
@@ -304,7 +304,7 @@ export const StickyHeader = () => {
         </nav>
 
         <a href={TELEGRAM_URL} target="_blank" rel="noreferrer" className="sticky-header__cta">
-          <span className="sticky-header__cta-text">написать в telegram</span>
+          <span className="sticky-header__cta-text">написать в telegram</span>
           <span className="sticky-header__cta-icon"><ArrowIcon /></span>
         </a>
       </div>
@@ -394,12 +394,12 @@ export const MobileStickyHeader = () => {
               <span className="mobile-sticky-header__name-text">Катерина Михайлова</span>
               <div className="mobile-sticky-header__status">
                 <span className="mobile-sticky-header__status-dot" />
-                <span className="mobile-sticky-header__status-text">открыта к предложениям</span>
+                <span className="mobile-sticky-header__status-text">уже работаю в классной компании</span>
               </div>
             </div>
           </div>
           <div className="mobile-sticky-header__actions">
-            <a href={TELEGRAM_URL} target="_blank" rel="noreferrer" className="mobile-sticky-header__tg" aria-label="Написать в Telegram">
+            <a href={TELEGRAM_URL} target="_blank" rel="noreferrer" className="mobile-sticky-header__tg" aria-label="Написать в Telegram">
               <TelegramMobileIcon />
             </a>
             <button type="button" className="mobile-sticky-header__menu-btn" aria-label="Открыть меню" onClick={() => setMenuOpen(true)}>
@@ -410,7 +410,7 @@ export const MobileStickyHeader = () => {
       </div>
 
       {/* Full-screen menu overlay */}
-      <div className={`mobile-menu${menuOpen ? ' mobile-menu--open' : ''}`} aria-hidden={!menuOpen}>
+      <div className={`mobile-menu${menuOpen ? ' mobile-menu--open' : ''}`} inert={!menuOpen} aria-hidden={!menuOpen}>
         <div className="mobile-menu__top">
           <button type="button" className="mobile-menu__close" aria-label="Закрыть меню" onClick={closeMenu}>
             <CloseIcon />
@@ -423,7 +423,7 @@ export const MobileStickyHeader = () => {
             ))}
           </nav>
           <a href={TELEGRAM_URL} target="_blank" rel="noreferrer" className="mobile-menu__cta" onClick={closeMenu}>
-            <span>написать в telegram</span>
+            <span>написать в telegram</span>
             <ArrowIcon />
           </a>
         </div>

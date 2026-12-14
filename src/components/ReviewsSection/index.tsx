@@ -5,11 +5,11 @@ import { useExpandCollapse, EXPAND_DURATION, EXPAND_EASING } from '../../hooks/u
 
 const FILTERS = [
   { id: 'all', label: 'все отзывы' },
-  { id: 'leads', label: 'от руководителей' },
-  { id: 'pm', label: 'от продактов и маркетологов' },
-  { id: 'proj', label: 'от проджектов' },
-  { id: 'design', label: 'от дизайнеров' },
-  { id: 'edit', label: 'от редакторов' },
+  { id: 'leads', label: 'от руководителей' },
+  { id: 'pm', label: 'от продактов и маркетологов' },
+  { id: 'proj', label: 'от проджектов' },
+  { id: 'design', label: 'от дизайнеров' },
+  { id: 'edit', label: 'от редакторов' },
 ];
 
 const ALL_REVIEW_IMAGES = Array.from({ length: 24 }, (_, i) =>
@@ -269,7 +269,7 @@ export const ReviewsSection = () => {
                 <div className="reviews-section__notice-banner">
                   <NoticeIcon />
                   <p className="reviews-section__notice-text">
-                    Отзывы прикреплены картинками, так как это скриншоты с сохранением пунктуации и орфографии автором → нажмите на отзыв чтобы увеличить или ознакомьтесь с отзывами с компьютера
+                    Отзывы прикреплены картинками, так как это скриншоты с сохранением пунктуации и орфографии автором → нажмите на отзыв чтобы увеличить или ознакомьтесь с отзывами с компьютера
                   </p>
                 </div>
               </div>
@@ -294,7 +294,7 @@ export const ReviewsSection = () => {
               {activeFilter === 'all' && (
                 <div className="reviews-section__mentions">
                   <p className="reviews-section__mentions-title">
-                    Общие упоминания коллег из Т‑Банка при сборе отзывов
+                    Общие упоминания коллег из Т‑Банка при сборе отзывов
                   </p>
                   <div className="reviews-section__mentions-strip">
                     <img

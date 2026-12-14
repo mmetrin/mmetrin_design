@@ -16,7 +16,7 @@ import './TSyncAiCasePage.css';
 const CASE_IMAGE_PATH = publicPath('/images/cases/tsync-ai');
 
 const CASE_SECTIONS = [
-  { id: 'context', title: 'Контекст и задача' },
+  { id: 'context', title: 'Контекст и задача' },
   { id: 'solutions', title: 'Решения' },
   { id: 'result', title: 'Результат' },
   { id: 'reflection', title: 'Рефлексия' },
@@ -27,9 +27,9 @@ const PROJECT_IMAGES = [
   { name: '02-context', alt: 'Материалы AI4SDLC' },
   { name: '03-conference', alt: 'Сайт T‑Sync Conf' },
   { name: '04-task', alt: 'MVP мобильного AI‑агента' },
-  { name: '05-solution', alt: 'Погружение в сценарии AI‑агента' },
-  { name: '06-user-stories', alt: 'Юзер-стори и чек‑лист экранов' },
-  { name: '07-mobile-first', alt: 'MVP‑сценарии и корнер‑кейсы' },
+  { name: '05-solution', alt: 'Погружение в сценарии AI‑агента' },
+  { name: '06-user-stories', alt: 'Юзер-стори и чек‑лист экранов' },
+  { name: '07-mobile-first', alt: 'MVP‑сценарии и корнер‑кейсы' },
   { name: '08-input-behavior', alt: 'Mobile‑first интерфейс AI‑агента' },
   { name: '09-loaders', alt: 'Анимации лоадеров' },
   { name: '10-specs', alt: 'Спецификация AI‑агента' },
@@ -117,7 +117,7 @@ export const TSyncAiCasePage = () => {
 
         <div className="duplicate-applications-case__cover">
           <CaseCover
-            title="AI‑агент для T‑Sync Conf"
+            title="AI‑агент для T‑Sync Conf"
             backgroundSrc={`${CASE_IMAGE_PATH}/00-cover.png`}
             mobileBackgroundSrc={`${CASE_IMAGE_PATH}/00-cover.png`}
             stats={[
@@ -135,7 +135,7 @@ export const TSyncAiCasePage = () => {
       <div className="case-study-layout">
         <CaseSidebar items={CASE_SECTIONS} />
         <div className="case-study-content">
-          <CaseHeading id="context">Контекст и задача</CaseHeading>
+          <CaseHeading id="context">Контекст и задача</CaseHeading>
           <CaseText>
             <p>Т‑Банк — крупный онлайн‑банк. Т‑Технологии — материнская компания Т‑Банка.</p>
             <p>
@@ -146,10 +146,10 @@ export const TSyncAiCasePage = () => {
             <div className="visuals-ai-case__pill-row">
               <ExternalPill href="https://ai4sdlc.tbank.ru">Сайт AI4SDLC</ExternalPill>
               <ExternalPill href="https://www.youtube.com/watch?v=kVfp-TsKeNM">
-                О проекте 2
+                О проекте 2
               </ExternalPill>
               <ExternalPill href="https://www.youtube.com/watch?v=G72qugp5dSY">
-                О проекте 1
+                О проекте 1
               </ExternalPill>
             </div>
           </CaseText>
@@ -165,7 +165,7 @@ export const TSyncAiCasePage = () => {
                 Сайт T‑Sync Conf
               </ExternalPill>
               <ExternalPill href="https://www.tbank.ru/about/news/23012026-t-technology-will-hold-first-large-scale-conference-for-engineers-t-sync-conf/?utm_source=chatgpt.com">
-                О конференции
+                О конференции
               </ExternalPill>
             </div>
           </CaseText>
@@ -204,8 +204,8 @@ export const TSyncAiCasePage = () => {
           <TSyncAiImage {...PROJECT_IMAGES[4]} />
           <CaseText>
             <p>
-              На основе этого я определила MVP‑сценарии и корнер‑кейсы. Мне было важно заранее
-              продумать не только happy path, но и более живые ситуации: пользователь
+              На основе этого я определила MVP‑сценарии и корнер‑кейсы. Мне было важно заранее
+              продумать не только happy path, но и более живые ситуации: пользователь
               не авторизован, запись закрыта, мест нет, сервис недоступен, вопрос странный.
             </p>
           </CaseText>
@@ -261,10 +261,10 @@ export const TSyncAiCasePage = () => {
             </p>
           </CaseText>
 
-          <CaseHeading id="reflection">Что было важным</CaseHeading>
+          <CaseHeading id="reflection">Что было важным</CaseHeading>
           <CaseText>
             <p>
-              Для меня это был особенно интересный проект, потому что он был очень срочным
+              Для меня это был особенно интересный проект, потому что он был очень срочным
               и живым. Я подключилась не как внешний наблюдатель и не через длинную цепочку
               постановки, а прямо hands‑on: работала в коротком контуре с разработчиками,
               которые вели конференцию, быстро принимала решения и сразу доводила их до спеки.

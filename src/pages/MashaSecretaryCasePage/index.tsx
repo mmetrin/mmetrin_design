@@ -12,11 +12,11 @@ import { publicPath } from '../../utils/publicPath';
 import './MashaSecretaryCasePage.css';
 
 const CASE_SECTIONS = [
-  { id: 'about', title: 'О проекте' },
+  { id: 'about', title: 'О проекте' },
   { id: 'context', title: 'Контекст' },
   { id: 'problem', title: 'Проблема' },
   { id: 'hypothesis', title: 'Проверка гипотезы' },
-  { id: 'work', title: 'Что я делала' },
+  { id: 'work', title: 'Что я делала' },
   { id: 'solution', title: 'Решение' },
   { id: 'result', title: 'Результат этапа' },
 ];
@@ -63,7 +63,7 @@ export const MashaSecretaryCasePage = () => {
             mobileBackgroundSrc={`${CASE_IMAGE_PATH}/cover.png`}
             stats={[
               {
-                text: 'Спроектировала веб‑версию личного кабинета, чтобы сервис мог работать не только через Telegram‑бота',
+                text: 'Спроектировала веб‑версию личного кабинета, чтобы сервис мог работать не только через Telegram‑бота',
               },
               {
                 text: 'Перенесла ключевую логику бота в понятную структуру: онбординг, настройки, историю звонков и каналы уведомлений',
@@ -76,15 +76,15 @@ export const MashaSecretaryCasePage = () => {
       <div className="case-study-layout">
         <CaseSidebar items={CASE_SECTIONS} />
         <div className="case-study-content">
-          <CaseHeading id="about">О проекте</CaseHeading>
+          <CaseHeading id="about">О проекте</CaseHeading>
           <CaseText>
             <p>
               Маша Секретарь — сервис телефонного секретаря, который отвечает на звонки
-              с незнакомых номеров вместо пользователя, общается с собеседником и отправляет
+              с незнакомых номеров вместо пользователя, общается с собеседником и отправляет
               владельцу расшифровку звонка в тексте.
             </p>
             <ExternalPill href="https://www.figma.com/design/0xhPUy0DmW3bEpLuSwQKuQ/Masha-Secretary-%7C-work-by--mmetrin?node-id=0-1&t=DidDr2d60uaMIUNd-1">
-              Исходные макеты в Figma
+              Исходные макеты в Figma
             </ExternalPill>
           </CaseText>
 
@@ -97,7 +97,7 @@ export const MashaSecretaryCasePage = () => {
             </p>
             <p>
               Лендинг у сервиса уже существовал — моей задачей была не его доработка,
-              а проектирование веб‑версии личного кабинета, куда нужно было перенести ключевую
+              а проектирование веб‑версии личного кабинета, куда нужно было перенести ключевую
               логику и сценарии из бота.
             </p>
           </CaseText>

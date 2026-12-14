@@ -1,3 +1,4 @@
+import { preload } from 'react-dom';
 import { publicPath } from './publicPath';
 
 type CasePreload = {
@@ -7,6 +8,11 @@ type CasePreload = {
 };
 
 const CASES_TO_PRELOAD: CasePreload[] = [
+  {
+    path: '/cases/ads-conf',
+    cover: publicPath('/images/cases/ads-conf/projector.webp'),
+    loadPage: () => import('../pages/AdsConfCasePage'),
+  },
   {
     path: '/cases/black',
     cover: publicPath('/images/cases/black-form/cover-bg.jpg'),
@@ -58,6 +64,13 @@ const CASES_TO_PRELOAD: CasePreload[] = [
     loadPage: () => import('../pages/TSyncAiCasePage'),
   },
 ];
+
+export const preloadCaseCover = (path: string) => {
+  const caseItem = CASES_TO_PRELOAD.find((item) => item.path === path);
+  if (caseItem) {
+    preload(caseItem.cover, { as: 'image', fetchPriority: 'high' });
+  }
+};
 
 export const preloadNextCases = (currentPath: string, count = 2) => {
   const currentCaseIndex = CASES_TO_PRELOAD.findIndex((caseItem) => caseItem.path === currentPath);

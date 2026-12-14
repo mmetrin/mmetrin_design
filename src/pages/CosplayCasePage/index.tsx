@@ -120,7 +120,7 @@ export const CosplayCasePage = () => {
               cosplay.
             </p>
             <ExternalPill href="https://www.figma.com/design/SdI7hyBKSkiMEhKY4qHQBw/YourDreamTeam-%7C-work-by--mmetrin?node-id=0-1&t=dH4PhcU8R33vPG8S-1">
-              Исходные макеты в Figma
+              Исходные макеты в Figma
             </ExternalPill>
           </CaseText>
         </div>
@@ -140,7 +140,7 @@ export const CosplayCasePage = () => {
               allow="autoplay; picture-in-picture"
               allowFullScreen
               sandbox="allow-same-origin allow-scripts allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox"
-              title="Видео редизайна сайта для cosplay‑комьюнити"
+              title="Видео редизайна сайта для cosplay‑комьюнити"
             />
           ) : name === '26.jpg' ? (
             <CaseDeferredIframe
@@ -154,13 +154,13 @@ export const CosplayCasePage = () => {
               allow="autoplay; picture-in-picture"
               allowFullScreen
               sandbox="allow-same-origin allow-scripts allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox"
-              title="Видео интерфейса сайта для cosplay‑комьюнити"
+              title="Видео интерфейса сайта для cosplay‑комьюнити"
             />
           ) : (
             <CaseDeferredImage
               key={name}
               src={`${CASE_IMAGE_PATH}/${name}`}
-              alt={`Визуал редизайна сайта для cosplay‑комьюнити ${index + 1}`}
+              alt={`Визуал редизайна сайта для cosplay‑комьюнити ${index + 1}`}
               loading="lazy"
               decoding="async"
               fetchPriority="low"
