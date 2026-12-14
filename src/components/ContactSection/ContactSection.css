@@ -1,7 +1,7 @@
 .contact-section {
   width: 100%;
   background: #ffffff;
-  padding: 150px 156px 100px;
+  padding: 150px clamp(24px, calc((100% - 744px) / 2), 156px) 100px;
 }
 
 .contact-section__inner {
@@ -93,7 +93,9 @@
 
 .contact-section__links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 32px;
 }
 

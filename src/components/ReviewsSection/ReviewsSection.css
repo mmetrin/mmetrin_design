@@ -10,7 +10,7 @@
 .reviews-section__header-area {
   width: 100%;
   background: white;
-  padding: 0 156px;
+  padding: 0 clamp(24px, calc((100% - 900px) / 2), 156px);
   position: relative;
   z-index: 1;
 }
@@ -57,7 +57,7 @@
 .reviews-section__content-area {
   width: 100%;
   background: #f3f4f7;
-  padding: 0 156px;
+  padding: 0 clamp(24px, calc((100% - 900px) / 2), 156px);
 }
 
 /* ── Белый контейнер ──────────────────────────────────────── */
@@ -66,7 +66,7 @@
   margin: 0 auto;
   background: white;
   border-radius: 50px;
-  padding: 50px 50px 20px;
+  padding: clamp(24px, 4vw, 50px) clamp(24px, 4vw, 50px) 20px;
   display: flex;
   flex-direction: column;
   gap: 30px;
@@ -107,8 +107,7 @@
 }
 
 .reviews-section__mentions-strip {
-  width: 1026px;
-  height: 125px;
+  width: min(1026px, 100%);
   overflow: hidden;
 }
 
@@ -117,8 +116,8 @@
 }
 
 .reviews-section__mentions-img--desktop {
-  width: 1026px;
-  height: 125px;
+  width: 100%;
+  height: auto;
 }
 
 .reviews-section__mentions-img--mobile {
@@ -157,7 +156,7 @@
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 630px;
+  width: min(630px, 100%);
   height: 120px;
   background: linear-gradient(to bottom, rgba(255, 255, 255, 0), white);
   pointer-events: none;

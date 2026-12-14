@@ -119,6 +119,55 @@
   display: none;
 }
 
+@media (480px < width < 1250px) {
+  .hero-section {
+    height: auto;
+    padding: 149px 0 24px;
+  }
+
+  .hero-section__bg,
+  .hero-section__bg-img {
+    height: 100%;
+  }
+
+  .hero-section__fade {
+    top: auto;
+    bottom: 0;
+  }
+
+  .hero-section__header {
+    width: min(1128px, calc(100% - 48px));
+  }
+
+  .hero-section__content,
+  .image-center,
+  .hero-section__stats {
+    position: relative;
+    inset: auto;
+    transform: none;
+  }
+
+  .hero-section__content {
+    width: min(551px, calc(100% - 48px));
+    margin-inline: auto;
+  }
+
+  .image-center,
+  .image-center img {
+    width: 100%;
+    height: auto;
+  }
+
+  .image-center {
+    margin-top: 9px;
+  }
+
+  .hero-section__stats {
+    width: min(1192px, calc(100% - 48px));
+    margin: -12.64vw auto 0;
+  }
+}
+
 
 /* ════════════════════════════════════════════════════════════
    MOBILE  ≤ 480 px

@@ -3,7 +3,7 @@
   flex-direction: column;
   align-items: center;
   gap: 40px;
-  width: 551px;
+  width: 100%;
 }
 
 /* ── Text block ── */
@@ -79,6 +79,12 @@
 
 .hero__btn:hover {
   background: #5449e8;
+}
+
+@media (480px < width < 900px) {
+  .hero__title {
+    font-size: clamp(28px, 4.7vw, 40px);
+  }
 }
 
 

@@ -19,6 +19,13 @@ const NAV_ITEMS = [
 
 const HOME_HREF = publicPath('/');
 
+const hasReachedPortfolio = () => {
+  const portfolio = document.getElementById('portfolio');
+  return portfolio
+    ? portfolio.getBoundingClientRect().top <= 0
+    : window.scrollY >= PORTFOLIO_OFFSET;
+};
+
 const useHeaderNavItems = () => {
   const { pathname } = useLocation();
 
@@ -183,10 +190,14 @@ export const StickyHeader = () => {
       return;
     }
 
-    const check = () => setVisible(window.scrollY >= PORTFOLIO_OFFSET);
+    const check = () => setVisible(hasReachedPortfolio());
     check();
     window.addEventListener('scroll', check, { passive: true });
-    return () => window.removeEventListener('scroll', check);
+    window.addEventListener('resize', check);
+    return () => {
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
   }, [isNotFoundPage, pathname]);
 
   useEffect(() => {
@@ -223,7 +234,7 @@ export const StickyHeader = () => {
       if (delta < 0) {
         setHiddenByScroll(false);
         resetDownScroll();
-      } else if ((isCasePage || currentY >= PORTFOLIO_OFFSET) && downScrollTimerRef.current === null) {
+      } else if ((isCasePage || hasReachedPortfolio()) && downScrollTimerRef.current === null) {
         downScrollTimerRef.current = window.setTimeout(() => {
           setHiddenByScroll(true);
           downScrollTimerRef.current = null;
