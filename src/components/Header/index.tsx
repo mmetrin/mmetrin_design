@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useLocation, useMatches, useNavigate } from 'react-router-dom';
 import { publicPath } from '../../utils/publicPath';
 import './Header.css';
@@ -128,25 +129,7 @@ export const FullHeader = () => {
         </div>
       </div>
 
-      {/* Full-screen menu overlay */}
-      <div className={`mobile-menu${menuOpen ? ' mobile-menu--open' : ''}`} inert={!menuOpen} aria-hidden={!menuOpen}>
-        <div className="mobile-menu__top">
-          <button type="button" className="mobile-menu__close" aria-label="Закрыть меню" onClick={closeMenu}>
-            <CloseIcon />
-          </button>
-        </div>
-        <div className="mobile-menu__body">
-          <nav className="mobile-menu__nav">
-            {navItems.map(({ label, href }) => (
-              <HeaderNavLink key={label} label={label} href={href} className="mobile-menu__nav-link" onNavigate={closeMenu} />
-            ))}
-          </nav>
-          <a href={TELEGRAM_URL} target="_blank" rel="noreferrer" className="mobile-menu__cta" onClick={closeMenu}>
-            <span>написать в telegram</span>
-            <ArrowIcon />
-          </a>
-        </div>
-      </div>
+      <MobileMenu open={menuOpen} navItems={navItems} onClose={closeMenu} />
     </>
   );
 };
@@ -321,6 +304,34 @@ const CloseIcon = () => (
   </svg>
 );
 
+type MobileMenuProps = {
+  open: boolean;
+  navItems: typeof NAV_ITEMS;
+  onClose: () => void;
+};
+
+const MobileMenu = ({ open, navItems, onClose }: MobileMenuProps) => createPortal(
+  <div className={`mobile-menu${open ? ' mobile-menu--open' : ''}`} inert={!open} aria-hidden={!open}>
+    <div className="mobile-menu__top">
+      <button type="button" className="mobile-menu__close" aria-label="Закрыть меню" onClick={onClose}>
+        <CloseIcon />
+      </button>
+    </div>
+    <div className="mobile-menu__body">
+      <nav className="mobile-menu__nav">
+        {navItems.map(({ label, href }) => (
+          <HeaderNavLink key={label} label={label} href={href} className="mobile-menu__nav-link" onNavigate={onClose} />
+        ))}
+      </nav>
+      <a href={TELEGRAM_URL} target="_blank" rel="noreferrer" className="mobile-menu__cta" onClick={onClose}>
+        <span>написать в telegram</span>
+        <ArrowIcon />
+      </a>
+    </div>
+  </div>,
+  document.body,
+);
+
 /* ─── Mobile sticky header (slides in when portfolio is reached) ─── */
 export const MobileStickyHeader = () => {
   const [visible, setVisible] = useState(false);
@@ -409,25 +420,7 @@ export const MobileStickyHeader = () => {
         </div>
       </div>
 
-      {/* Full-screen menu overlay */}
-      <div className={`mobile-menu${menuOpen ? ' mobile-menu--open' : ''}`} inert={!menuOpen} aria-hidden={!menuOpen}>
-        <div className="mobile-menu__top">
-          <button type="button" className="mobile-menu__close" aria-label="Закрыть меню" onClick={closeMenu}>
-            <CloseIcon />
-          </button>
-        </div>
-        <div className="mobile-menu__body">
-          <nav className="mobile-menu__nav">
-            {navItems.map(({ label, href }) => (
-              <HeaderNavLink key={label} label={label} href={href} className="mobile-menu__nav-link" onNavigate={closeMenu} />
-            ))}
-          </nav>
-          <a href={TELEGRAM_URL} target="_blank" rel="noreferrer" className="mobile-menu__cta" onClick={closeMenu}>
-            <span>написать в telegram</span>
-            <ArrowIcon />
-          </a>
-        </div>
-      </div>
+      <MobileMenu open={menuOpen} navItems={navItems} onClose={closeMenu} />
     </>
   );
 };
