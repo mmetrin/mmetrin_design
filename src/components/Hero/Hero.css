@@ -138,4 +138,8 @@
     pointer-events: none;
     transform: translateX(-50%) translateY(10px);
   }
+
+  body:has(.mobile-menu--open) .hero__btn {
+    visibility: hidden;
+  }
 }
