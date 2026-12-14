@@ -1,7 +1,7 @@
 .policy-page {
   width: 100%;
   background: #ffffff;
-  padding: 24px 156px 100px;
+  padding: 24px clamp(16px, calc((100vw - 600px) / 2), 156px) 100px;
 }
 
 .policy-page__header {
@@ -11,6 +11,7 @@
 .policy-page__inner {
   max-width: 900px;
   margin: 0 auto;
+  overflow-wrap: anywhere;
 }
 
 .policy-page__title {

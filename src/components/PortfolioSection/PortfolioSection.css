@@ -465,6 +465,33 @@
     white-space: normal;
     text-align: center;
   }
+
+  .portfolio-card__link,
+  .portfolio-card__tags {
+    white-space: normal;
+  }
+
+  .portfolio-card__link {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (480px < width < 584px) {
+  .portfolio-section--slider .portfolio-section__slider {
+    padding-inline: 16px;
+  }
+
+  .portfolio-section__slider .portfolio-card {
+    flex-basis: 100%;
+    height: auto;
+  }
+
+  .portfolio-section__slider .portfolio-card__info {
+    flex-grow: 1;
+    height: auto;
+    min-height: 270px;
+    gap: 12px;
+  }
 }
 
 /* ════════════════════════════════════════════════════════════

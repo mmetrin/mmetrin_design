@@ -491,6 +491,12 @@
     white-space: nowrap;
   }
 
+  .case-text .case-cover__pill,
+  .case-text .case-cover__pill > span {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
   .case-cover {
     width: 100%;
     gap: 20px;
@@ -673,6 +679,7 @@
     width: 100%;
     font-size: 25px;
     line-height: 1.2;
+    overflow-wrap: anywhere;
   }
 
   .case-cover__panel {
